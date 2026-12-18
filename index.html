@@ -1413,16 +1413,16 @@
       const { subtotal, fee, total } = getTotals();
 
 const lines = [
-  "*🍽️ NEW ORDER - Selali's Cuisine*",
+  "*NEW ORDER - Selali's Cuisine*",
   "",
   "*Customer Details:*",
-  "👤 Name: " + name,
-  "📞 Phone: " + phone,
-  fulfillment === 'delivery' ? "📍 Location: " + address : "",
-  notes ? "📝 Notes: " + notes : "",
+  "Name: " + name,
+  "Phone: " + phone,
+  fulfillment === 'delivery' ? "Location: " + address : "",
+  notes ? "Notes: " + notes : "",
   "",
   "*Items Ordered:*",
-  ...cart.map(function(i, index) { return (index + 1) + " - " + i.qty + "x " + i.name + " (" + i.variant + ") - " + formatGHS(i.unitPrice * i.qty); }),
+  ...cart.map(function(i, index) { return (index + 1) + ". " + i.qty + "x " + i.name + " (" + i.variant + ") - " + formatGHS(i.unitPrice * i.qty); }),
   "",
   "----------------------",
   "*Subtotal:* " + formatGHS(subtotal),
