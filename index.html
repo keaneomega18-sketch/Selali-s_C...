@@ -1413,23 +1413,18 @@
       const { subtotal, fee, total } = getTotals();
 
 const lines = [
-  "*🍽️ NEW ORDER - Selali's Cuisine*",
-  "",
-  "*Customer Details:*",
-  "👤 Name: " + name,
-  "📞 Phone: " + phone,
-  fulfillment === 'delivery' ? "📍 Location: " + address : "",
-  notes ? "📝 Notes: " + notes : "",
-  "",
-  "*Items Ordered:*",
-  ...cart.map((i, index) => (index + 1) + " - " + i.qty + "x " + i.name + " (" + i.variant + ") - " + formatGHS(i.unitPrice * i.qty)),
-  "",
-  "----------------------",
-  "*Subtotal:* " + formatGHS(subtotal),
-  "*Mode:* " + (fulfillment === 'delivery' ? "Delivery (+" + formatGHS(fee) + ")" : "Pickup (Free)"),
-  "*Payment:* " + payMethod,
-  "*Total: " + formatGHS(total) + "*",
-  "----------------------"
+  `Hello Selali's Cuisine! I'd like to place an order:\n`,
+  ``,
+  ...cart.map(i => `• ${i.qty}x ${i.name} (${i.variant}) - ${formatGHS(i.unitPrice * i.qty)}`),
+  ``,
+  `Subtotal: ${formatGHS(subtotal)}\n`,
+  `Mode: ${fulfillment === 'delivery' ? `Delivery (+${formatGHS(fee)})` : 'Pickup (Free)'}\n`,
+  `Total: ${formatGHS(total)}\n`,
+  `Payment: ${payMethod}`,
+  `Name: ${name}`,
+  `Phone: ${phone}`,
+  fulfillment === 'delivery' ? `Location: ${address}` : ``,
+  notes ? `Notes: ${notes}` : ``
 ];
       ].filter(Boolean).join('');
 
