@@ -1431,7 +1431,7 @@ const lines = [
   "*Total: " + formatGHS(total) + "*",
   "----------------------"
 ];
-      ].filter(Boolean).join('');
+const text = lines.filter(Boolean).join("\n");
 
       const waUrl = `https://wa.me/233596602618?text=${encodeURIComponent(lines)}`;
       document.getElementById('waOrderLink').href = waUrl;
